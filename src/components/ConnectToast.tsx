@@ -10,16 +10,20 @@ export function ConnectToast() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (searchParams.get("connected") === "true") {
+    const connected = searchParams.get("connected");
+    const error = searchParams.get("error");
+
+    if (connected === "true") {
       toast.success("GitHub connected", {
         description: "Revyn will now review pull requests on your connected repos.",
       });
-      router.replace(pathname); // strip the query param so it doesn't re-fire on refresh
-    }
-    if (searchParams.get("error")) {
+
+      router.replace(pathname);
+    } else if (error) {
       toast.error("Connection failed", {
         description: "Something went wrong linking your GitHub account. Try again.",
       });
+
       router.replace(pathname);
     }
   }, [searchParams, router, pathname]);
