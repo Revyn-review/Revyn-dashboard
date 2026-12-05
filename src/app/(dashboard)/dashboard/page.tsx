@@ -1,13 +1,10 @@
-import { auth } from "@clerk/nextjs/server";
+import { serverFetch } from "@/lib/server-api";
 import {
   IconGitPullRequest,
   IconAlertTriangle,
   IconCircleCheck,
 } from "@tabler/icons-react";
 import { ConnectToast } from "@/components/ConnectToast";
-
-const SERVER_URL =
-  process.env.SERVER_URL ?? "http://localhost:4000";
 
 interface Review {
   id: string;
@@ -19,33 +16,19 @@ interface Review {
   createdAt: string;
 }
 
-async function getReviews(clerkUserId: string): Promise<Review[]> {
-  const res = await fetch(
-    `${SERVER_URL}/api/reviews?clerkUserId=${clerkUserId}`,
-    {
-      cache: "no-store",
-    },
-  );
-
+async function getReviews(): Promise<Review[]> {
+  const res = await serverFetch("/api/reviews");
   if (!res.ok) return [];
-
   const data = await res.json();
   return data.reviews;
 }
 
 export default async function OverviewPage() {
-  const { userId } = await auth();
-
-  const reviews = userId ? await getReviews(userId) : [];
+  const reviews = await getReviews();
 
   const totalReviews = reviews.length;
-  const totalIssues = reviews.reduce(
-    (sum, r) => sum + r.issuesFound,
-    0,
-  );
-  const cleanReviews = reviews.filter(
-    (r) => r.issuesFound === 0,
-  ).length;
+  const totalIssues = reviews.reduce((sum, r) => sum + r.issuesFound, 0);
+  const cleanReviews = reviews.filter((r) => r.issuesFound === 0).length;
 
   return (
     <div className="px-8 py-8">
@@ -63,34 +46,19 @@ export default async function OverviewPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
         <StatCard
-          icon={
-            <IconGitPullRequest
-              size={18}
-              className="text-[#F97316]"
-            />
-          }
+          icon={<IconGitPullRequest size={18} className="text-[#F97316]" />}
           label="Total reviews"
           value={totalReviews}
         />
 
         <StatCard
-          icon={
-            <IconAlertTriangle
-              size={18}
-              className="text-amber-500"
-            />
-          }
+          icon={<IconAlertTriangle size={18} className="text-amber-500" />}
           label="Issues found"
           value={totalIssues}
         />
 
         <StatCard
-          icon={
-            <IconCircleCheck
-              size={18}
-              className="text-emerald-400"
-            />
-          }
+          icon={<IconCircleCheck size={18} className="text-emerald-400" />}
           label="Clean PRs"
           value={cleanReviews}
         />
@@ -113,10 +81,7 @@ export default async function OverviewPage() {
       ) : (
         <div className="space-y-3">
           {reviews.slice(0, 5).map((review) => (
-            <ReviewRow
-              key={review.id}
-              review={review}
-            />
+            <ReviewRow key={review.id} review={review} />
           ))}
         </div>
       )}
@@ -148,9 +113,7 @@ function StatCard({
           {value}
         </div>
 
-        <div className="text-xs text-[#78716C] mt-1">
-          {label}
-        </div>
+        <div className="text-xs text-[#78716C] mt-1">{label}</div>
       </div>
     </div>
   );
@@ -168,9 +131,7 @@ function ReviewRow({ review }: { review: Review }) {
     >
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 text-xs text-[#57534E] mb-2">
-          <span className="truncate max-w-[240px]">
-            {review.repoFullName}
-          </span>
+          <span className="truncate max-w-[240px]">{review.repoFullName}</span>
 
           <span>·</span>
 
@@ -189,20 +150,14 @@ function ReviewRow({ review }: { review: Review }) {
       <div className="flex items-center gap-1.5 shrink-0 text-sm">
         {review.issuesFound > 0 ? (
           <>
-            <IconAlertTriangle
-              size={16}
-              className="text-amber-500"
-            />
+            <IconAlertTriangle size={16} className="text-amber-500" />
 
             <span className="text-amber-400 font-medium">
               {review.issuesFound}
             </span>
           </>
         ) : (
-          <IconCircleCheck
-            size={17}
-            className="text-emerald-400"
-          />
+          <IconCircleCheck size={17} className="text-emerald-400" />
         )}
       </div>
     </a>
@@ -216,15 +171,12 @@ function EmptyState() {
 
       <div className="relative">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F97316]/[0.08] border border-[#F97316]/[0.12]">
-          <IconGitPullRequest
-            size={24}
-            className="text-[#F97316]"
-          />
+          <IconGitPullRequest size={24} className="text-[#F97316]" />
         </div>
 
         <p className="text-sm text-[#78716C] max-w-md mx-auto leading-relaxed">
-          No reviews yet. Connect a repo and open a pull request
-          to see Revyn in action.
+          No reviews yet. Connect a repo and open a pull request to see Revyn in
+          action.
         </p>
       </div>
     </div>

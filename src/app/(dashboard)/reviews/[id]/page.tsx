@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { serverFetch } from "@/lib/server-api";
+
+
 import {
   IconArrowLeft,
   IconAlertTriangle,
@@ -35,20 +38,10 @@ interface ReviewDetail {
   createdAt: string;
 }
 
-async function getReview(
-  id: string,
-): Promise<ReviewDetail | null> {
-  const res = await fetch(
-    `${SERVER_URL}/api/reviews/${id}`,
-    {
-      cache: "no-store",
-    },
-  );
-
+async function getReview(id: string): Promise<ReviewDetail | null> {
+  const res = await serverFetch(`/api/reviews/${id}`);
   if (!res.ok) return null;
-
   const data = await res.json();
-
   return data.review;
 }
 

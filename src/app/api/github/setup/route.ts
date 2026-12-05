@@ -1,48 +1,37 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
-
-const SERVER_URL = process.env.SERVER_URL ?? "http://localhost:4000";
+import { serverFetch } from "@/lib/server-api";
 
 export async function GET(req: NextRequest) {
   const { userId } = await auth();
+  if (!userId) return NextResponse.redirect(new URL("/sign-in", req.url));
 
-  if (!userId) {
-    return NextResponse.redirect(new URL("/sign-in", req.url));
+  const params = req.nextUrl.searchParams;
+  const installationId = params.get("installation_id");
+  const code = params.get("code");
+
+  // Org installs that need an admin's approval arrive without an installation_id
+  if (params.get("setup_action") === "request") {
+    return NextResponse.redirect(new URL("/dashboard?pending=true", req.url));
   }
-
-  const installationId = req.nextUrl.searchParams.get("installation_id");
-
   if (!installationId) {
-    return NextResponse.redirect(
-      new URL("/dashboard?error=missing_installation", req.url),
-    );
+    return NextResponse.redirect(new URL("/dashboard?error=missing_installation", req.url));
   }
 
   try {
-    // Fetch the GitHub login for this installation so we have a human-readable
-    // record (not strictly required, but useful for the dashboard UI later).
-    // For now, we don't have server-side Octokit access from the dashboard,
-    // so we'll just pass a placeholder and let the server enrich it later if needed.
-    const res = await fetch(`${SERVER_URL}/api/installations`, {
+    const res = await serverFetch("/api/installations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        clerkUserId: userId,
-        installationId: Number(installationId),
-      }),
+      body: JSON.stringify({ installationId: Number(installationId), code }),
     });
-
     if (!res.ok) {
-      console.error("Failed to register installation:", await res.text());
-      return NextResponse.redirect(
-        new URL("/dashboard?error=registration_failed", req.url),
-      );
+      console.error("Failed to register installation:", res.status, await res.text());
+      const reason = res.status === 403 ? "not_authorized" : "registration_failed";
+      return NextResponse.redirect(new URL(`/dashboard?error=${reason}`, req.url));
     }
   } catch (err) {
     console.error("Error calling server:", err);
-    return NextResponse.redirect(
-      new URL("/dashboard?error=server_unreachable", req.url),
-    );
+    return NextResponse.redirect(new URL("/dashboard?error=server_unreachable", req.url));
   }
 
   return NextResponse.redirect(new URL("/dashboard?connected=true", req.url));

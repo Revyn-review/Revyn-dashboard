@@ -1,13 +1,10 @@
-import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import {
   IconAlertTriangle,
   IconCircleCheck,
   IconGitPullRequest,
 } from "@tabler/icons-react";
-
-const SERVER_URL =
-  process.env.SERVER_URL ?? "http://localhost:4000";
+import { serverFetch } from "@/lib/server-api";
 
 interface Review {
   id: string;
@@ -19,25 +16,15 @@ interface Review {
   createdAt: string;
 }
 
-async function getReviews(clerkUserId: string): Promise<Review[]> {
-  const res = await fetch(
-    `${SERVER_URL}/api/reviews?clerkUserId=${clerkUserId}`,
-    {
-      cache: "no-store",
-    },
-  );
-
+async function getReviews(): Promise<Review[]> {
+  const res = await serverFetch("/api/reviews");
   if (!res.ok) return [];
-
   const data = await res.json();
-
   return data.reviews;
 }
 
 export default async function ReviewsPage() {
-  const { userId } = await auth();
-
-  const reviews = userId ? await getReviews(userId) : [];
+  const reviews = await getReviews();
 
   return (
     <div className="px-8 py-8">
@@ -57,15 +44,10 @@ export default async function ReviewsPage() {
 
           <div className="relative">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F97316]/[0.08] border border-[#F97316]/[0.12]">
-              <IconGitPullRequest
-                size={24}
-                className="text-[#F97316]"
-              />
+              <IconGitPullRequest size={24} className="text-[#F97316]" />
             </div>
 
-            <p className="text-sm text-[#78716C]">
-              No reviews yet.
-            </p>
+            <p className="text-sm text-[#78716C]">No reviews yet.</p>
           </div>
         </div>
       ) : (
@@ -88,11 +70,7 @@ export default async function ReviewsPage() {
 
                   <span>·</span>
 
-                  <span>
-                    {new Date(
-                      review.createdAt,
-                    ).toLocaleDateString()}
-                  </span>
+                  <span>{new Date(review.createdAt).toLocaleDateString()}</span>
                 </div>
 
                 <h3 className="font-medium text-sm text-[#E7E5E4] mb-1 truncate group-hover:text-white">
@@ -107,20 +85,14 @@ export default async function ReviewsPage() {
               <div className="flex items-center gap-1.5 shrink-0 text-sm">
                 {review.issuesFound > 0 ? (
                   <>
-                    <IconAlertTriangle
-                      size={16}
-                      className="text-amber-500"
-                    />
+                    <IconAlertTriangle size={16} className="text-amber-500" />
 
                     <span className="text-amber-400 font-medium">
                       {review.issuesFound}
                     </span>
                   </>
                 ) : (
-                  <IconCircleCheck
-                    size={17}
-                    className="text-emerald-400"
-                  />
+                  <IconCircleCheck size={17} className="text-emerald-400" />
                 )}
               </div>
             </Link>

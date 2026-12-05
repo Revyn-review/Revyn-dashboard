@@ -1,12 +1,10 @@
-import { auth } from "@clerk/nextjs/server";
+import { serverFetch } from "@/lib/server-api";
 import {
   IconBrandGithub,
   IconLock,
   IconExternalLink,
 } from "@tabler/icons-react";
 
-const SERVER_URL =
-  process.env.SERVER_URL ?? "http://localhost:4000";
 
 interface Repo {
   id: number;
@@ -15,25 +13,16 @@ interface Repo {
   htmlUrl: string;
 }
 
-async function getRepos(clerkUserId: string): Promise<Repo[]> {
-  const res = await fetch(
-    `${SERVER_URL}/api/repos?clerkUserId=${clerkUserId}`,
-    {
-      cache: "no-store",
-    },
-  );
-
+async function getRepos(): Promise<Repo[]> {
+  const res = await serverFetch("/api/repos");
   if (!res.ok) return [];
-
   const data = await res.json();
-
   return data.repos;
 }
 
 export default async function ReposPage() {
-  const { userId } = await auth();
 
-  const repos = userId ? await getRepos(userId) : [];
+  const repos = await getRepos();
 
   return (
     <div className="px-8 py-8">
