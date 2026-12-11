@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Revyn — AI Code Reviewer",
+  title: "Revyn | AI Code Reviewer while shipping code with coding agents",
   description:
     "Revyn uses AI to review GitHub pull requests and help developers catch potential bugs, security risks, and logic issues before merging.",
   icons: {

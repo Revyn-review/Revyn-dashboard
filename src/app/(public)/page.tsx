@@ -32,9 +32,11 @@ import {
   IconPlus,
 } from "@tabler/icons-react";
 
+import Logo from "../../../public/logo.png"
+
 function MacWindow({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="group overflow-hidden rounded-2xl  p-2 bg-white/5 shadow-2xl shadow-orange-950/20 flex flex-col gap-1">
+    <div className="group overflow-hidden rounded-2xl p-2 bg-[#ffe8d9]/70 shadow-2xl shadow-orange-950/20 flex flex-col gap-1">
       <div className="flex items-center justify-between border-b border-white/6 bg-[#11100f] px-4 py-3 rounded-xl">
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -66,170 +68,178 @@ function MacWindow({ src, alt }: { src: string; alt: string }) {
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#090909] text-[#f5f5f4]">
+    <main className="min-h-screen overflow-hidden bg-background bg-[#f8f4ee]">
       {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-10">
+      {/* <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute left-1/2 top-[-300px] h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-orange-600/[0.11] blur-[150px]" />
 
         <div className="absolute right-[-200px] top-[500px] h-[400px] w-[400px] rounded-full bg-orange-500/[0.035] blur-[120px]" />
 
         <div className="absolute left-[-200px] top-[1100px] h-[350px] w-[350px] rounded-full bg-orange-700/[0.025] blur-[120px]" />
-      </div>
+      </div> */}
 
       {/* Grid */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-grid opacity-40" />
+      {/* <div className="pointer-events-none fixed inset-0 -z-10 bg-grid opacity-40" /> */}
 
-      {/* NAV */}
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="text-lg sm:text-xl font-semibold font-sans tracking-tigh">
-            Revyn<span className="text-orange-500">.</span>dev
-          </span>
-        </Link>
-
-        <div className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
-          <Link
-            href="#features"
-            className="transition-colors hover:text-zinc-100"
-          >
-            Features
+      <div className="bg-linear-to-b from-[#111] via-[#160202] via-[#270202] via-orange-500 via-orange-300 to-background pt-5 px-1 ">
+        {/* NAV */}
+        <nav className="mx-auto flex max-w-3xl items-center justify-between rounded-2xl border-t-zinc-300 bg-[#33251d]  px-3 sm:px-4 py-2 backdrop-blur-xl ">
+          <Link href="/" className="group flex items-center gap-2.5 text-zinc-100">
+            <Image src={Logo} alt="Revyn Logo" width={20} height={20} />
+            <span className="text-sm font-semibold font-sans tracking-tigh">
+              Revyn<span className="text-orange-500">.</span>dev
+            </span>
           </Link>
 
-          <Link
-            href="#how-it-works"
-            className="transition-colors hover:text-zinc-100"
-          >
-            How it works
-          </Link>
-
-          <Link href="#demo" className="transition-colors hover:text-zinc-100">
-            Demo
-          </Link>
-        </div>
-
-        <Show when="signed-out">
-          <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-5 text-sm text-zinc-300 md:flex">
             <Link
-              href="/sign-in"
-              className="hidden text-sm text-zinc-400 transition-colors hover:text-white sm:block"
+              href="/docs"
+              className="transition-colors hover:text-zinc-100"
             >
-              Sign in
+              Docs
             </Link>
 
             <Link
-              href="/sign-up"
-              className="group inline-flex items-center gap-2 rounded-full  bg-linear-to-b from-orange-300 via-orange-400 to-orange-600 px-4 py-2 text-sm font-medium text-white transition-all"
+              href="#features"
+              className="transition-colors hover:text-zinc-100"
             >
-              Get started
-              <IconArrowRight
-                size={16}
-                className="transition-transform group-hover:translate-x-0.5"
-              />
+              Features
             </Link>
-          </div>
-        </Show>
 
-        <Show when="signed-in">
-          <div className="flex items-center gap-4">
             <Link
-              href="/dashboard"
-              className="text-sm text-zinc-400 transition-colors hover:text-orange-300"
+              href="#how-it-works"
+              className="transition-colors hover:text-zinc-100"
             >
-              Dashboard
+              How it works
             </Link>
 
-            <UserButton />
-          </div>
-        </Show>
-      </nav>
-
-      {/* HERO */}
-      <section className="relative px-2 sm:px-6 pt-12 md:pt-24">
-        <div className="mx-auto max-w-4xl text-center">
-          {/* Badge */}
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-zinc-300">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
-            </span>
-            Actively maintaining
-          </div>
-
-          {/* Heading */}
-          <h1 className="text-balance text-5xl font-medium leading-[1.05] tracking-[-0.04em] sm:text-6xl md:text-7xl">
-            Code{" "}
-            <span className="italic bg-linear-to-b from-orange-300 via-orange-400 to-orange-600 bg-clip-text text-transparent ">
-              reviews
-            </span>
-            ,
-            <br />
-            <span className="">
-              without the <span className="italic">bottleneck</span>.
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-7 max-w-xs sm:max-w-2xl text-sm sm:text-base leading-7 text-zinc-400 ">
-            Revyn reviews every pull request automatically. Catch bugs, security
-            issues, and risky changes before they reach production.
-          </p>
-
-          {/* CTAs */}
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
-              href="/sign-up"
-              className="group inline-flex items-center gap-2   rounded-full  bg-linear-to-b from-orange-300 via-orange-500 to-orange-600 px-5 py-3 text-sm font-medium text-white transition-all"
-            >
-              <IconBrandGithub size={16} />
-              Connect GitHub
-              <IconArrowRight
-                size={16}
-                className="transition-transform group-hover:translate-x-0.5"
-              />
-            </Link>
-
-            <a
               href="#demo"
-              className="inline-flex items-center gap-2 rounded-full  px-5 py-3 text-sm font-medium text-zinc-300 hover:text-zinc-100 transition-all"
+              className="transition-colors hover:text-zinc-100"
             >
-              See how it works
-            </a>
+              Demo
+            </Link>
           </div>
 
-          {/* Trust */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-5 text-xs text-white">
-            <span className="flex items-center gap-1.5">
-              <IconCircleCheckFilled size={13} className="text-orange-400" />
-              GitHub native
-            </span>
+          <Show when="signed-out">
+            <div className="flex items-center gap-3">
+              <Link
+                href="/sign-in"
+                className="hidden text-sm text-zinc-300 transition-colors hover:text-white sm:block"
+              >
+                Sign in
+              </Link>
 
-            <span className="hidden h-3 w-px bg-white/8 sm:block" />
+              <Link
+                href="/sign-up"
+                className="group inline-flex items-center gap-1 text-xs sm:text-sm bg-zinc-100 text-black  px-3 sm:px-4 py-2 rounded-xl font-medium"
+              >
+                Get started
+                <IconArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            </div>
+          </Show>
 
-            <span className="flex items-center gap-1.5">
-              <IconCircleCheckFilled size={13} className="text-orange-400" />
-              No code changes
-            </span>
+          <Show when="signed-in">
+            <div className="flex items-center gap-4">
+              <Link
+                href="/dashboard"
+                className="text-sm bg-zinc-100 text-black px-4 py-2 rounded-xl font-medium"
+              >
+                Dashboard
+              </Link>
 
-            <span className="hidden h-3 w-px bg-white/8 sm:block" />
+              <UserButton />
+            </div>
+          </Show>
+        </nav>
 
-            <span className="flex items-center gap-1.5">
-              <IconCircleCheckFilled size={13} className="text-orange-400" />
-              Automatic reviews
-            </span>
+        {/* HERO */}
+        <section className="relative px-2 sm:px-6 pt-12 md:pt-24">
+          <div className="mx-auto max-w-4xl text-center">
+            {/* Badge */}
+            <div className="mb-7 inline-flex items-center gap-2 px-2 py-1.5 text-xs  font-medium text-zinc-300 bg-[#4b3931] rounded-xl">
+              <span className="bg-white text-black px-2 py-1 rounded-lg">
+                active
+              </span>
+              Actively maintained on<a href="https://github.com/Revyn-review" target="_blank" className="text-neutral-100 flex justify-center items-center gap-1 underline">Github <IconArrowRight size={14} /></a>
+            </div>
+
+            {/* Heading */}
+            <h1 className="font-nunito text-balance text-[#fff6ef] text-5xl leading-[1.05] tracking-[-0.04em] sm:text-6xl md:text-7xl">
+              Code reviews
+              <br />
+              <span>
+                without the bottleneck.
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-7 max-w-full sm:max-w-xl text-sm sm:text-base leading-7 text-zinc-300 ">
+              Revyn reviews every pull request automatically. Catch bugs,
+              security issues, and risky changes before they reach production.
+            </p>
+
+            {/* CTAs */}
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/sign-up"
+                className="group inline-flex items-center gap-1 text-sm bg-zinc-50 text-black px-4 py-3 rounded-xl font-medium"
+              >
+                <IconBrandGithub size={16} />
+                Connect GitHub
+                <IconArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+
+              <a
+                href="#demo"
+                className="inline-flex items-center gap-1 rounded-full px-4 py-3 text-sm font-medium text-zinc-300 hover:text-zinc-100 transition-all"
+              >
+                See how it works
+              </a>
+            </div>
+
+            {/* Trust */}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-100">
+              <span className="flex items-center gap-1.5">
+                <IconCircleCheckFilled size={13} className="text-white" />
+                GitHub native
+              </span>
+
+              <span className="hidden h-3 w-px bg-white/8 sm:block" />
+
+              <span className="flex items-center gap-1.5">
+                <IconCircleCheckFilled size={13} className="text-white" />
+                No code changes
+              </span>
+
+              <span className="hidden h-3 w-px bg-white/8 sm:block" />
+
+              <span className="flex items-center gap-1.5">
+                <IconCircleCheckFilled size={13} className="text-white" />
+                Automatic reviews
+              </span>
+            </div>
           </div>
-        </div>
 
-        {/* Demo */}
-        <div id="demo" className="mx-auto mt-20 max-w-5xl">
-          <div className="relative">
-            <div className="absolute -inset-10 -z-10 rounded-full bg-orange-600/9 blur-[110px]" />
+          {/* Demo */}
+          <div id="demo" className="mx-auto mt-20 max-w-5xl">
+            <div className="relative">
+              <div className="absolute -inset-10 -z-10 rounded-full bg-orange-600/9 blur-[110px]" />
 
-            <MacWindow
-              src="/revyn-demo.png"
-              alt="Revyn AI review comment on a GitHub pull request"
-            />
+              <MacWindow
+                src="/revyn-demo.png"
+                alt="Revyn AI review comment on a GitHub pull request"
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* FEATURE STRIP */}
       <section id="features" className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
@@ -262,7 +272,7 @@ export default function LandingPage() {
               The workflow
             </div>
 
-            <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-100 sm:text-5xl">
+            <h2 className="text-3xl font-semibold tracking-[-0.04em] text-[#1a0e08] sm:text-5xl">
               From first commit
               <br />
               <span className="text-zinc-500">to a sharper review.</span>
@@ -523,7 +533,7 @@ export default function LandingPage() {
             Built for developers
           </div>
 
-          <h2 className="mx-auto max-w-2xl text-center text-3xl font-semibold leading-tight tracking-[-0.04em] text-zinc-100 sm:text-4xl">
+          <h2 className="mx-auto max-w-2xl text-center text-3xl font-semibold leading-tight tracking-[-0.04em] text-[#1a0e08] sm:text-4xl">
             Your codebase deserves
             <br className="hidden sm:block" /> another pair of eyes.
           </h2>
@@ -708,7 +718,7 @@ export default function LandingPage() {
               AI code review for modern teams
             </div>
 
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl text-neutral-300">
               Ship faster.
               <br />
               <span>Review smarter.</span>
@@ -721,7 +731,7 @@ export default function LandingPage() {
 
             <Link
               href="/sign-up"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-linear-to-b from-orange-300 via-orange-400 to-orange-500 border-t px-6 py-3 text-sm font-semibold text-white "
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white text-zinc-800 text-sm px-4 py-2 font-semibold "
             >
               <IconBrandGithub size={17} />
               Connect GitHub
@@ -739,14 +749,17 @@ export default function LandingPage() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-12 sm:grid-cols-4 sm:py-14">
             {/* Brand */}
             <div className="col-span-2 sm:col-span-1">
-              <Link
+              <div className="flex justify-left items-center gap-1">
+                <Image src={Logo} alt="Revyn Logo" width={20} height={20} />
+                <Link
                 href="/"
                 className="inline-flex items-center text-lg font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white"
               >
                 Revyn<span className="text-orange-500">.</span>dev
               </Link>
+              </div>
 
-              <p className="mt-3 max-w-[210px] text-xs leading-6 text-zinc-500">
+              <p className="mt-3 max-w-52.5 text-xs leading-6 text-zinc-400">
                 An extra pair of eyes for every pull request.
               </p>
             </div>
@@ -802,6 +815,14 @@ export default function LandingPage() {
               <ul className="space-y-3 text-[13px] text-zinc-400">
                 <li>
                   <Link
+                    href="/docs"
+                    className="transition-colors hover:text-zinc-100"
+                  >
+                    Docs
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/sign-in"
                     className="transition-colors hover:text-zinc-100"
                   >
@@ -843,7 +864,7 @@ export default function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="text-zinc-500 transition-colors hover:text-orange-300"
+                  className="text-zinc-500 transition-colors hover:text-white"
                 >
                   <IconBrandGithub size={18} stroke={1.6} />
                 </a>
@@ -852,7 +873,7 @@ export default function LandingPage() {
                   href="https://x.com/CodeX_Pabitra"
                   target="_blank"
                   aria-label="X"
-                  className="text-zinc-500 transition-colors hover:text-orange-300"
+                  className="text-zinc-500 transition-colors hover:text-white"
                 >
                   <IconBrandX size={18} stroke={1.6} />
                 </a>
@@ -861,7 +882,7 @@ export default function LandingPage() {
                   href="https://www.linkedin.com/in/pabitra-maity-72ba04323/"
                   target="_blank"
                   aria-label="LinkedIn"
-                  className="text-zinc-500 transition-colors hover:text-orange-300"
+                  className="text-zinc-500 transition-colors hover:text-white"
                 >
                   <IconBrandLinkedin size={18} stroke={1.6} />
                 </a>
@@ -930,7 +951,7 @@ function InteractiveReview() {
           Interactive preview
         </div>
 
-        <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.04em] text-zinc-100 sm:text-5xl">
+        <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.04em] text-[#1a0e08] sm:text-5xl">
           A second look at
           <br className="hidden sm:block" /> every important change.
         </h2>
@@ -975,7 +996,7 @@ function InteractiveReview() {
 
         {/* File navigation */}
         <div className="flex items-center gap-4 overflow-hidden border-b border-white/[0.07] px-4 sm:px-5">
-          <div className="flex shrink-0 items-center gap-2 border-b border-orange-400/70 py-3 text-xs text-zinc-200">
+          <div className="flex shrink-0 items-center gap-2 border-b border-orange-400/70 py-3 text-xs text-[#1a0e08]">
             <IconCode size={14} className="text-zinc-400" />
             src/auth.ts
           </div>
@@ -1073,7 +1094,7 @@ function InteractiveReview() {
                   <IconSparkles size={16} />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-zinc-200">
+                  <p className="text-sm font-medium text-[#1a0e08]">
                     Review findings
                   </p>
                   <p className="mt-0.5 text-[10px] text-zinc-500">
@@ -1155,13 +1176,13 @@ function InteractiveReview() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex min-h-[230px] flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-white/[0.12] bg-white/[0.01] px-5 py-8 text-center sm:min-h-[280px]"
+                  className="flex min-h-[230px] flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-white/[0.12] bg-white/1 px-5 py-8 text-center sm:min-h-[280px]"
                 >
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.1] bg-white/[0.03] text-zinc-400">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/1 bg-white/[0.03] text-zinc-400">
                     <IconScan size={21} stroke={1.5} />
                   </div>
 
-                  <p className="text-sm font-medium text-zinc-200">
+                  <p className="text-sm font-medium text-[#1a0e08]">
                     The review starts here.
                   </p>
                   <p className="mt-2 max-w-[230px] text-xs leading-5 text-zinc-500">
@@ -1182,7 +1203,7 @@ function InteractiveReview() {
             <button
               type="button"
               onClick={() => setReviewed((value) => !value)}
-              className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-t px-4 py-3 text-sm font-medium text-zinc-200 transition-colors duration-200 bg-linear-to-b from-orange-300 via-orange-400 to-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+              className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium bg-[#1a0e08] text-neutral-100 cursor-pointer"
             >
               {reviewed ? "Reset preview" : "Reveal sample findings"}
               <motion.span
@@ -1238,7 +1259,7 @@ function AnimatedFeatureBento() {
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-orange-400">
           Thoughtful by design
         </p>
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl text-[#1a0e08]">
           Your workflow.
           <br />
           <span className="text-zinc-500">With another pair of eyes.</span>
@@ -1262,7 +1283,7 @@ function AnimatedFeatureBento() {
             <p className="text-xs uppercase tracking-widest text-zinc-500">
               Your pull request
             </p>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">
+            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-300">
               Review where you already work.
             </h3>
             <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-500">
@@ -1374,7 +1395,7 @@ function FAQSection() {
           FAQ
         </p>
 
-        <h2 className="text-3xl font-semibold tracking-[-0.035em] text-zinc-100 sm:text-4xl">
+        <h2 className="text-3xl font-semibold tracking-[-0.035em] text-[#1a0e08] sm:text-4xl">
           Got questions?
           <span className="text-zinc-500"> We've got answers.</span>
         </h2>
@@ -1396,13 +1417,13 @@ function FAQSection() {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="group flex w-full items-center justify-between gap-5 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-400/60"
+                className="group flex w-full items-center justify-between gap-5 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-400/60 cursor-pointer"
               >
                 <span
                   className={`text-sm font-medium leading-6 transition-colors duration-200 ${
                     isOpen
-                      ? "text-zinc-100"
-                      : "text-zinc-300 group-hover:text-zinc-100"
+                      ? "text-[#1A0E08]"
+                      : "text-[#1A0E08] group-hover:text-[#1A0E08]"
                   }`}
                 >
                   {faq.question}
@@ -1413,8 +1434,8 @@ function FAQSection() {
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className={`shrink-0 transition-colors duration-200 ${
                     isOpen
-                      ? "text-orange-300"
-                      : "text-zinc-500 group-hover:text-zinc-300"
+                      ? "text-orange-500"
+                      : "text-zinc-[#1A0E08]"
                   }`}
                   aria-hidden="true"
                 >
@@ -1436,7 +1457,7 @@ function FAQSection() {
                     }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-2xl pb-5 pr-8 text-[13px] leading-6 text-zinc-500">
+                    <p className="max-w-2xl pb-5 pr-8 text-[13px] leading-6 text-zinc-700">
                       {faq.answer}
                     </p>
                   </motion.div>
@@ -1465,7 +1486,7 @@ function Feature({
         {icon}
       </div>
 
-      <h3 className="text-sm font-medium text-white">{title}</h3>
+      <h3 className="text-sm font-medium text-black">{title}</h3>
 
       <p className="mt-2 text-xs leading-5 text-zinc-500">{desc}</p>
     </div>
